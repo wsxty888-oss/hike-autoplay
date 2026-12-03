@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <style>
+    :root { color-scheme: dark; }
+    body { width: 244px; margin: 0; padding: 14px; background: #1b1d23; color: #e8eaee;
+           font: 13px/1.6 -apple-system, "Microsoft YaHei", sans-serif; }
+    h1 { margin: 0 0 10px; font-size: 14px; font-weight: 600; display: flex; align-items: center; gap: 6px; }
+    .dot { width: 8px; height: 8px; border-radius: 50%; background: #38d39f; }
+    .row { display: flex; justify-content: space-between; align-items: center; padding: 7px 0;
+           border-bottom: 1px solid rgba(255,255,255,.07); }
+    input[type="number"] { width: 60px; padding: 2px 6px; border-radius: 6px; border: 1px solid #3a3f4b;
+                           background: #14161a; color: #e8eaee; }
+    select { padding: 3px 6px; border-radius: 6px; border: 1px solid #3a3f4b; background: #14161a;
+             color: #e8eaee; font: 12px/1.4 inherit; }
+    input[type="checkbox"] { width: 15px; height: 15px; accent-color: #4e7cff; }
+    .hint { margin-top: 10px; color: #8b93a2; font-size: 11.5px; line-height: 1.55; }
+    kbd { background: #2a2e38; border-radius: 4px; padding: 0 4px; font-size: 11px; }
+  </style>
+</head>
+<body>
+  <h1><span class="dot" id="dot"></span>课程自动连播</h1>
+  <div class="row"><span>启用</span><input type="checkbox" id="enabled" /></div>
+  <div class="row"><span>挂机守护（暂停自动续播）</span><input type="checkbox" id="guard" /></div>
+  <div class="row"><span>播完后等待（秒）</span><input type="number" id="delay" min="0" max="60" step="1" /></div>
+  <div class="row"><span>播放倍速</span><select id="speed">
+    <option value="0.75">0.75×</option>
+    <option value="1">1×</option>
+    <option value="1.25">1.25×</option>
+    <option value="1.5">1.5×</option>
+    <option value="2">2×</option>
+    <option value="2.5">2.5×</option>
+    <option value="3">3×</option>
+    <option value="4">4×</option>
+    <option value="6">6×</option>
+    <option value="8">8×</option>
+  </select></div>
+  <div class="row"><span>显示右下角状态条</span><input type="checkbox" id="hud" /></div>
+  <button id="copyLogs" style="width:100%;margin-top:10px;padding:6px;border-radius:7px;border:1px solid #3a3f4b;background:#20242c;color:#e8eaee;font:12px/1.5 inherit;cursor:pointer">复制最近事件日志</button>
+  <div class="hint">
+    在课程播放页右下角点状态条可打开<b>诊断面板</b>。<br />
+    若没自动切节，点「复制诊断报告」或上面的「复制最近事件日志」把内容发给作者即可校准。
+  </div>
+  <script src="popup.js"></script>
+</body>
+</html>

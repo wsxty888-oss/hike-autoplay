@@ -1,0 +1,31 @@
+{
+  "manifest_version": 3,
+  "name": "智慧树 · 课程自动连播",
+  "version": "0.5.0",
+  "description": "课程视频播放完毕后自动切换并播放下一节，支持自定义倍速、挂机守护与强制续播（智慧树 / polymas 教学中心）。",
+  "permissions": ["storage", "alarms"],
+  "host_permissions": [
+    "*://*.polymas.com/*",
+    "*://*.zhihuishu.com/*"
+  ],
+  "action": {
+    "default_title": "自动连播",
+    "default_popup": "popup.html"
+  },
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "*://*.polymas.com/*",
+        "*://*.zhihuishu.com/*"
+      ],
+      "js": ["content.js"],
+      "css": ["content.css"],
+      "run_at": "document_start",
+      "all_frames": true,
+      "match_about_blank": false
+    }
+  ]
+}
